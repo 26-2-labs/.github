@@ -46,7 +46,9 @@ Use Conventional Commits for every commit:
 
 - No hook or CI checks commit messages here, so follow this format by hand.
 - Commit body lines must not exceed 100 characters.
-- Do not amend or force-push commits that have already been published.
+- Rewrite history (amend, rebase, force-push) only on your own pull request,
+  feature, and `review/*` branches, pushed with `--force-with-lease`; never on
+  `main`, a release branch, or someone else's branch ([Git hygiene](https://github.com/26-2-labs/compendium/blob/main/.agents/policy/org.md#git-hygiene)).
 - Do not add `Co-authored-by` trailers or authorship/attribution statements to
   commits or pull requests, including AI assistant credit in titles or bodies.
   Keep required DCO `Signed-off-by` trailers.
