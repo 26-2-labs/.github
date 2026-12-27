@@ -10,9 +10,10 @@ when_to_read: "Before making changes, running validation, committing, or opening
 
 ## Local validation
 
-This repository has no `mise.toml`, `.pre-commit-config.yaml`, or CI
-workflows, so nothing validates changes automatically. Review changes by hand
-before committing:
+This repository has no `mise.toml` or `.pre-commit-config.yaml`, and its only
+workflow (`.github/workflows/pr.yml`) approves eligible pull requests without
+validating their content, so nothing validates changes automatically. Review
+changes by hand before committing:
 
 - Check that Markdown renders correctly, including links and tables.
 - Keep JSON keys sorted.

@@ -1,0 +1,78 @@
+name: PR
+
+# This workflow auto-approves eligible pull requests so that the one-approval
+# ruleset does not wait on a human click. Runs when pull requests are opened,
+# reopened, marked ready for review, or updated with new commits. Drafts are
+# skipped, so a draft is approved when it is marked ready. A newer event for
+# the same pull request cancels the running one.
+#
+# WHY THIS IS NOT THE SHARED WORKFLOW
+# ===================================
+# This repository is public, and a public repository cannot call a reusable
+# workflow stored in the private 26-2-labs/shared-workflows. The approval
+# conditions below mirror shared-workflows' pr-checks.yml; keep them in step.
+# It uses ubuntu-latest because the organization's runner groups do not serve
+# public repositories.
+#
+# WHO IS APPROVED
+# ===============
+# The PR must come from a branch in this repository (never a fork) and must
+# not be a release-please branch. The author must be a maintainer (OWNER,
+# MEMBER, or COLLABORATOR) or the organization's Automation App on a sync/
+# branch. The App's author_association is NONE, so it is matched by login and
+# type. Only someone with write access, or an installed App, can push a branch
+# here.
+#
+# PERMISSIONS
+# ===========
+# The workflow grants read permissions to contents. The approve job grants
+# pull-requests: write to post the approval review.
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - ready_for_review
+      - synchronize
+
+permissions:
+  contents: read
+
+concurrency:
+  cancel-in-progress: true
+  group: pr-${{ github.event.pull_request.number }}
+
+jobs:
+  approve:
+    name: Auto-approve
+    if: >-
+      github.event.pull_request.draft == false
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && !startsWith(github.event.pull_request.head.ref, 'release-please--')
+      && (
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+        || (
+          github.event.pull_request.user.login == 'twentysixtwo-labs-automation[bot]'
+          && github.event.pull_request.user.type == 'Bot'
+          && startsWith(github.event.pull_request.head.ref, 'sync/')
+        )
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Auto-approve PR
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            await github.rest.pulls.createReview({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+              event: 'APPROVE',
+              body: '**Automated approval**\n\nThe author is a maintainer or the organization\'s Automation App, and the branch is in this repository.',
+            });
+            console.log('PR auto-approved');
