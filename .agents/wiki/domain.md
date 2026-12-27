@@ -34,3 +34,21 @@ An app repository created from `template-python` compares only with
 `26-2-labs/template-python`: its own `template.yaml` says `template: python`.
 That specialized template already contains the shared base files and its
 Python-specific files.
+
+## Renovate preset
+
+[`renovate-config.json`](../../renovate-config.json) is the organization
+preset for the hosted Mend Renovate app (the policy is in compendium's
+`org.md`, "Dependency and template tooling"). A repository extends it with
+`local>26-2-labs/.github:renovate-config`. `template-base` ships a
+`.github/renovate.json` that only extends the preset, so template sync rolls it
+out. A repository with its own rules (custom managers, version holds, disabled
+paths) keeps them in its `.github/renovate.json`, extends the preset, and
+lists that file under `intentional-drift`.
+
+The preset holds only what every repository shares: the base config, semantic
+commits, digest pinning for Actions, the `dependencies` label, the three-day
+release age, dashboard approval for major updates, the DCO `Signed-off-by`
+body, the pre-commit manager, the generic groups (.NET, OpenTelemetry,
+Angular, Playwright, Tests), and low PR limits. Keep repository-specific
+rules out of it.

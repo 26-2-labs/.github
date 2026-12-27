@@ -1,0 +1,76 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "commitBody": "Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+  "dependencyDashboard": true,
+  "description": "26-2 Labs organization preset for the hosted Mend Renovate app. Repositories extend it with local>26-2-labs/.github:renovate-config and add only their own rules.",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "labels": ["dependencies"],
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "dependencyDashboardApproval": true,
+      "description": "deps.yml auto-merges every Renovate PR, so major updates wait for approval on the dependency dashboard.",
+      "matchUpdateTypes": ["major"]
+    },
+    {
+      "description": "The .NET SDK, runtime images, and the Microsoft.Extensions and ASP.NET Core packages release together.",
+      "groupName": ".NET",
+      "matchPackageNames": [
+        "dotnet-sdk",
+        "dotnet",
+        "mcr.microsoft.com/dotnet/*",
+        "Microsoft.Extensions.*",
+        "Microsoft.AspNetCore.*"
+      ]
+    },
+    {
+      "description": "OpenTelemetry packages release together across .NET and JavaScript.",
+      "groupName": "OpenTelemetry",
+      "matchPackageNames": ["OpenTelemetry.*", "@opentelemetry/*"]
+    },
+    {
+      "description": "Angular packages, their tooling, and the TypeScript version Angular supports release together.",
+      "groupName": "Angular",
+      "matchPackageNames": [
+        "@angular/*",
+        "@angular-devkit/*",
+        "@angular-eslint/*",
+        "@schematics/angular",
+        "angular-eslint",
+        "typescript"
+      ]
+    },
+    {
+      "description": "The Playwright package, its test runner, and its browser images must stay on one version.",
+      "groupName": "Playwright",
+      "matchPackageNames": [
+        "playwright",
+        "playwright-core",
+        "@playwright/*",
+        "Microsoft.Playwright*",
+        "mcr.microsoft.com/playwright*"
+      ]
+    },
+    {
+      "description": "Test frameworks and their helpers update in one pull request.",
+      "groupName": "Tests",
+      "matchPackageNames": [
+        "xunit.v3*",
+        "Testcontainers*",
+        "Microsoft.Testing.*",
+        "TngTech.ArchUnitNET*",
+        "vitest",
+        "@vitest/*"
+      ]
+    }
+  ],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "pre-commit": {
+    "enabled": true
+  }
+}
