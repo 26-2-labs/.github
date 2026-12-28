@@ -28,9 +28,9 @@
       ]
     },
     {
-      "description": "OpenTelemetry packages release together across .NET and JavaScript.",
+      "description": "OpenTelemetry packages release together across .NET, Go and JavaScript.",
       "groupName": "OpenTelemetry",
-      "matchPackageNames": ["OpenTelemetry.*", "@opentelemetry/*"]
+      "matchPackageNames": ["OpenTelemetry.*", "@opentelemetry/*", "go.opentelemetry.io/**"]
     },
     {
       "description": "Angular packages, their tooling, and the TypeScript version Angular supports release together.",
